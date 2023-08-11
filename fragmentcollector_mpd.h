@@ -970,6 +970,7 @@ private:
 	std::unique_ptr<SubtitleParser> mSubtitleParser;	/**< Parser for subtitle data*/
 	bool mMultiVideoAdaptationPresent;
 	double mLocalUtcTime;
+	size_t mLastManifestFileSize;
 };
 
 #endif //FRAGMENTCOLLECTOR_MPD_H_

@@ -1004,3 +1004,10 @@ std::string PrivateInstanceAAMP::GetVideoPlaybackQuality()
         return nullptr;
 }
 
+/**
+ * @brief Get Last downloaded manifest for DASH
+ * @return last downloaded manifest data
+ */
+void PrivateInstanceAAMP::GetLastDownloadedManifest(std::string& manifestBuffer)
+{
+}

@@ -584,6 +584,15 @@ void MyAAMPEventListener::Event(const AAMPEventPtr& e)
 				mAampcli.mSingleton->ProcessContentProtectionDataConfig(json.c_str());
 				break;
 			}
+		case AAMP_EVENT_MANIFEST_REFRESH_NOTIFY:
+		{
+			std::string manifest;
+			ManifestRefreshEventPtr ev = std::dynamic_pointer_cast<ManifestRefreshEvent>(e);
+			printf("\n[AAMPCLI] AAMP_EVENT_MANIFEST_REFRESH_NOTIFY received Dur[%u]:NoPeriosd[%u]:PubTime[%u]\n",ev->getManifestDuration(),ev->getNoOfPeriods(),ev->getManifestPublishedTime());
+			manifest = mAampcli.mSingleton->GetManifest();
+			printf("\n [AAMPCLI] Dash  Manifest length [%zu]\n",manifest.length());
+			break;
+		}
 		default:
 			break;
 	}
